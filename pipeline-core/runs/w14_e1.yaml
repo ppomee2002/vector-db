@@ -1,0 +1,25 @@
+# 14주차 C2 실험 1 (PLAN_w14_e1.md). experiments/w14_e1_quality_cost.py 전용 overlay.
+# 검색: junlim/nq_seq HNSW IP ef 64, search_topk 40, context_topk 10 (B1 b1_c2_compare.yaml과 같음). Rerank 없음.
+ann:
+  search_topk: 40
+  context_topk: 10
+  ef: 64
+
+c2:
+  impl: bc1_v1
+  policy: BC1
+
+query_sets:
+  w14_indep:                    # 새 query set (config.yaml은 계약이라 수정하지 않고 여기서 등록)
+    queries: /workspace/jaeeun/pipeline-core/data/w14_indep_queries.jsonl   # --stage build가 만듦
+    vectors: /workspace/jaeeun/sel_fetch/data/q_train_minilm.npy            # 행 = train_row
+    count: 8000                 # calibration 1,000 (q_idx 0~999) + test 7,000 (1000~7999), seed 20261128
+    use: 14주차 C2 실험 1 독립 질의 (NQ train, 검색 결과로 거르지 않음)
+
+run:
+  name: w14_e1
+  purpose: correctness
+  query_set: w14_indep
+  verify_search_doc_idx: true
+  milvus_allowed_load: [junlim/nq_seq]
+  allow_preloaded_targets: false
