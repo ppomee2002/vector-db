@@ -1,0 +1,17 @@
+{
+ "tag": "e50",
+ "condition": "rand/BC1",
+ "out": "/workspace/jihyeon/vector-db/pipeline-core/results/probe_e50_rand_BC1_20261129_132857",
+ "high_bytes": 266287972.0,
+ "window_samples": 16,
+ "P1_loaded_median_mb": 453.4,
+ "P1_limit_mb": 292.9,
+ "P1": false,
+ "P2_text_read_mb_per_query": 0.416,
+ "P2": true,
+ "P3_search_p50_ms": 4.671131260693073,
+ "P3": true,
+ "evicted_mb_per_s": 146.0,
+ "qps": 518.45,
+ "verdict": "만들어지지 않음 (본 측정 안 함)"
+}

@@ -1,0 +1,17 @@
+{
+ "tag": "e75",
+ "condition": "rand/BC1",
+ "out": "/workspace/jihyeon/vector-db/pipeline-core/results/probe_e75_rand_BC1_20261129_135950",
+ "high_bytes": 372803161.0,
+ "window_samples": 16,
+ "P1_loaded_median_mb": 402.5,
+ "P1_limit_mb": 410.1,
+ "P1": true,
+ "P2_text_read_mb_per_query": 0.376,
+ "P2": true,
+ "P3_search_p50_ms": 7.829665206372738,
+ "P3": true,
+ "evicted_mb_per_s": 76.6,
+ "qps": 300.1,
+ "verdict": "일부만 남음 (본 측정 진행)"
+}

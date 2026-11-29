@@ -1,0 +1,16 @@
+{
+ "created_at_kst": "2026-11-29T14:33:51+09:00",
+ "db": "jihyeon",
+ "collection": "w14c1_log",
+ "n": 1000000,
+ "pk_map": "/workspace/jihyeon/c1_w14/log/pk_log.npy",
+ "index": "FLAT L2 (dummy 8-dim, seed 0)",
+ "properties": {
+  "warmup.scalarField": "disable"
+ },
+ "same_as": "W13 c1_milvus.py w13c1_doc/rand (pk 순서만 다름)",
+ "verify": {
+  "read": 200,
+  "mismatch": 0
+ }
+}

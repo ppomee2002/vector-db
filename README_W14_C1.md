@@ -1,4 +1,4 @@
-# W14 C1: 통합 파이프라인에서 문서 순 배치의 실제 I/O·성능 효과 + ConStore 비교
+# W14 C1: 통합 파이프라인에서 문서 순 배치의 실제 I/O·성능 효과 + ConStore 비교 + Milvus 중간 예산
 
 김지현 (C1 담당)
 
@@ -6,14 +6,15 @@
 - **본문을 저장소에서 실제로 읽을 때(파일 O_DIRECT, 캐시 0%)** 문서 순 배치는 무작위보다 질의당 읽는 양이 **−27% / −59% / −67%**(이웃 none / BC1 / all). 11/28과 11/29 측정에서 소수 둘째 자리까지 같게 재현됨.
 - **ConStore(로그 기반)와 비교**: Top-10만 읽으면 ConStore가 덜 읽고(본 쿼리 −47%, 처음 보는 질문 −19%), **이웃을 붙이면 문서 순이 덜 읽음**(BC1 −25~36%, all −48~52%). 문서 순은 이웃을 붙여도 읽는 양이 거의 늘지 않음.
 - **시간 지표(QPS·fetch·p95)는 이웃을 많이 읽을 때(all)만 회차마다 일관되게 문서 순이 유리.** 통합 주 조건(BC1)에서는 회차마다 방향이 엇갈려 **확인되지 않음**(QPS 회차 범위 ±240~400). 11/28에 BC1 3/3으로 나왔던 결과는 11/29 반복에서 3~4/5로 재현이 약했음.
-- **Milvus 캐시 제한(tiered eviction)**에서는 읽는 양과 QPS 차이가 없었음. 이 설정에서는 본문 일부만 캐시에 남는 상태가 만들어지지 않았음(§3.3). 대신 **p95는 3회 모두 문서 순이 21~43% 낮았음**.
+- **Milvus 캐시 제한(tiered eviction)**에서는 읽는 양과 QPS 차이가 없었음. 예산 3%·24%·50%에서는 본문 일부만 캐시에 남는 상태가 만들어지지 않았음(§3.3). **75%(E75)에서는 그 상태가 만들어졌지만**, doc·rand·log 모두 저장소 읽기가 초당 약 110MB로 같았음(§3.4). Milvus에서는 배치가 읽는 양을 바꾸지 못함.
+- Milvus에서 **p95만 문서 순이 낮았음**: 24%(m10b)에서 3회 모두 −21~43%, 75%에서 같은 서버 상태 쌍 7/7에서 −12~27%. 읽는 양은 같았고, 75%에서는 fetch p95도 낮지 않아 C1 효과라고 주장하지 않음(원인 미확정).
 
 ## 1. 14주차 목표와 결과
 | 지표 | 14주차 목표 | 결과 | 판정 |
 |---|---|---|---|
-| C1 물리 I/O | 통합 환경에서 30% 이상 감소 | 파일: BC1 −59%, all −67%, none −27% (두 날 같음) / Milvus 캐시 제한: 차이 없음 | 파일 BC1·all 달성, none·Milvus 미달 |
-| C1 QPS | 10~15% 증가 | 파일 all: 3/3 (11/29 두 질문 집합 모두) / BC1: 11/28 3/3, 11/29 3~4/5 / none: 엇갈림 / Milvus: 차이 없음 | all만 확인. BC1은 재현 약함 |
-| C1 p95 | 10~15% 감소 | 파일 all: 3/3 / BC1: 엇갈림 / Milvus: −21~43% (모든 정책 3/3) | Milvus·파일 all 확인 |
+| C1 물리 I/O | 통합 환경에서 30% 이상 감소 | 파일: BC1 −59%, all −67%, none −27% (두 날 같음) / Milvus 캐시 제한: 예산 3·24·75% 모두 차이 없음 (75%는 log 포함) | 파일 BC1·all 달성, none·Milvus 미달 |
+| C1 QPS | 10~15% 증가 | 파일 all: 3/3 (11/29 두 질문 집합 모두) / BC1: 11/28 3/3, 11/29 3~4/5 / none: 엇갈림 / Milvus: 차이 없음 (75%는 서버 상태에 따라 QPS가 약 310 / 약 600으로 갈림) | all만 확인. BC1은 재현 약함 |
+| C1 p95 | 10~15% 감소 | 파일 all: 3/3 / BC1: 엇갈림 / Milvus 24%: −21~43% (3/3) / Milvus 75%: 같은 상태 쌍 −12~27% (7/7), fetch p95는 낮지 않음 | 파일 all 확인. Milvus는 방향은 같으나 C1 읽기와 연결 안 됨 |
 | ConStore 대비 | (팀 필수 4) | 읽는 양: 이웃 포함 시 문서 순 −25~52%, Top-10만이면 ConStore가 −19~47% / 시간: all에서 문서 순, 본 쿼리 Top-10에서 ConStore가 3/3 | §4 |
 
 판정 규칙(팀 공통, RESULTS_integ와 같음): 같은 회차끼리 짝지은 비율이 모든 회차에서 같은 방향일 때만 차이로 본다.
@@ -82,12 +83,52 @@
 
 ### 3.3 Milvus 캐시 제한 환경에서 알게 된 것 (한계)
 1. **검색 인덱스가 같은 캐시에 있으면 통째로 밀려남.** 인덱스 mmap 없이 high 1.82GB / 1.94GB로 했을 때 `vector_index`가 1.68GB → 0.96GB로 덩어리째 밀려나 질의당 인덱스 108MB를 다시 읽음 → search p50 1.4초, QPS 5~23. 캐시는 데이터 종류를 구분하지 않고 오래 안 쓴 것부터 내보냄.
-2. **watermark는 상한이 아니었음.** high 155MB인데 측정 중 `internal_cache_loaded_bytes{scalar_field}`가 계속 453MB(본문 전체)였고, 동시에 초당 약 330MB를 내보내고 다시 올림. 그래서 "본문 일부만 캐시에 있는 상태"가 아니라 "전부 있지만 계속 교체되는 상태"가 되어, 배치와 상관없이 질의당 비슷한 양(약 2MB)을 읽음.
+2. **watermark는 상한이 아니었음.** high 155MB인데 측정 중 `internal_cache_loaded_bytes{scalar_field}`가 계속 453MB(본문 전체)였고, 동시에 초당 약 330MB를 내보내고 다시 올림. 그래서 "본문 일부만 캐시에 있는 상태"가 아니라 "전부 있지만 계속 교체되는 상태"가 되어, 배치와 상관없이 질의당 비슷한 양(약 2MB)을 읽음. 50%(E50)도 같았고, 75%(E75)에서만 상한이 유지됨(§3.4).
 3. **동시 실행에서 셀 공유.** 임준 측정(11/29, 동시 1)에서는 같은 설정에서 질의의 92~98%가 미스였고 QPS 약 5. 동시 16에서 fetch p50이 7ms로 낮았던 건 여러 질의가 같은 셀 읽기를 기다렸다 나눠 쓴 효과로 보임.
 4. **더 작은 예산에서도 같은 모습.** high 70MB(0.0041, 본문 자리 약 15MB = 셀 3~4개)에서도 질의당 약 3.5MB로 doc ÷ rand 0.91~1.10이었음. 처음에는 "작은 필드조차 안 들어가서"라고 해석했으나, 작은 필드는 약 55MB라 들어감(아래 구성). 2번과 같은 이유(상한 없이 계속 교체)로 보는 것이 맞음.
 5. 예산 표기: 같은 0.0090을 본문 비율로 바꾸면 계산 방식에 따라 달라짐(지현 처음 계산 10%, 임준 37%, 보정값으로 다시 계산 약 24%) → **바이트(high watermark 155MB, 컨테이너 16GiB)로 적음**.
 
 메모리 캐시 구성 (기준 실험, 인덱스 mmap 후): `other` 24.5MB, `scalar_field` 453MB(본문 421.9MB·셀 101개는 임준 B 실험 보정값, 나머지 약 31MB가 PK 등), `vector_index`는 disk 1.68GB. 작은 필드 합계 약 55MB.
+
+### 3.4 Milvus 중간 예산(본문 50%·75%)과 log 배치 — 2026-11-29
+3.3의 결론이 두 예산(3%·24%)에서만 본 것이라, 넘치는 양이 작은 중간 예산을 확인함. 설정·판정·예상은 측정 전에 `rules/C1_w14_Milvus_중간예산_규칙.md`에 고정함. nq_seq 인덱스 mmap true(임준 동의), 끝난 뒤 evict off·mmap false로 되돌림.
+
+**1단계: "본문 일부만 캐시에 남는 상태"가 만들어지는지** (rand / BC1 확인 실행 1번씩, `experiments/c1_cache_probe.py`)
+
+| 예산 | high / low watermark | P1 캐시 본문 중앙값 ≤ high×1.1 | P2 본문 읽기 > 0.1MB/질의 | P3 search p50 ≤ 11ms | 판정 |
+|---|---|---|---|---|---|
+| E50 | 0.0155 / 0.0153 (266 / 263MB) | 453.4MB > 292.9MB ✗ | 0.416 ✓ | 4.7ms ✓ | **만들어지지 않음** (본 측정 안 함) |
+| E75 | 0.0217 / 0.0215 (373 / 369MB) | 402.5MB ≤ 410.1MB ✓ | 0.376 ✓ | 7.8ms ✓ | **일부만 남음** → 본 측정 |
+
+- E50은 3%·24%와 같이 본문 전체(453MB)가 올라간 채 계속 교체됨. 규칙대로 예산을 다시 고르지 않음.
+- E75에서 캐시에 남은 scalar는 402.5MB로, 본문 외 scalar(약 31MB)를 빼면 본문 약 370MB(전체의 약 88%). 즉 "75%"는 watermark 기준이고 실제로는 **본문 약 10%가 빠진 상태**.
+
+**2단계: E75 본 측정** — doc / rand(14:01~14:22), log(`jihyeon/w14c1_log`, 14:36~14:47) × none / BC1 / all × 3회. 27개 모두 오류 0, 재시작 없음.
+
+| 묶음 | 실행 수 | QPS | 본문 읽기 MB/질의 | 초당 저장소 읽기 (QPS × MB/질의) |
+|---|---|---|---|---|
+| doc, rand (느린 상태) | 16 | 304~342 | 0.31~0.38 | 106~114MB/s |
+| rand 3회차 BC1·all (빠른 상태) | 2 | 578~584 | 0.19 | 109~110MB/s |
+| log (빠른 상태) | 8 | 548~677 | 0.16~0.20 | 109~117MB/s |
+| log 1회차 BC1 (느린 상태) | 1 | 324 | 0.35 | 113MB/s |
+
+- **초당 저장소 읽기가 27개 실행 모두 106~117MB/s로 같음.** 배치(doc / rand / log)와 C2 정책과 상관없음. 같은 서버 상태끼리 보면 질의당 읽는 양도 같음(느린 상태 0.31~0.38, 빠른 상태 0.16~0.20).
+- 서버 상태가 두 갈래(QPS 약 310 / 약 600)로 바뀜. 같은 배치(rand)도 3회차에서 빠른 상태가 됨. 원인은 확인 못 함(임준 C3 측정에서도 같은 조건 QPS가 400대 / 500대로 갈림).
+- 해석(추정): 본문 셀 하나가 약 4MiB·약 1만 행이라, 초당 3,000개 이상 chunk를 읽는 부하에서는 배치와 상관없이 101개 셀이 모두 1초에 여러 번 쓰임. 그래서 밀려난 셀은 곧 다시 필요해지고, 읽는 양은 "어떤 chunk를 읽느냐"가 아니라 교체 속도로 정해지는 것으로 보임.
+
+**doc ÷ rand** (집계 `results/D_milvus_midbudget_1129/c1_e75_summary.md`)
+| C2 | 읽은 양 (평균) | 같은 회차 total p95 | fetch p50 |
+|---|---|---|---|
+| none | 0.97 | 0.88 / 0.80 / 0.87 (3/3) | 1.00~1.02 |
+| BC1 | 1.18 | 0.79 / 0.86 / *2.00* (2/3) | 0.97~1.01 (3회차 1.44) |
+| all | 1.16 | 0.80 / 0.73 / *2.05* (2/3) | 0.97~1.04 (3회차 1.44) |
+
+- 기울임 = 3회차, rand만 빠른 상태에 걸린 쌍. BC1·all 평균 읽은 양 1.16~1.18도 이 두 실행 때문(빠른 상태에서 질의당 읽기가 절반) — 같은 상태끼리는 같음.
+- **같은 상태 쌍 7개 모두 doc의 total p95가 12~27% 낮음.** 하지만 읽는 양은 같고, fetch p95는 doc 63~68ms, rand none 58ms로 doc이 낮지 않음 → 차이는 C1 읽기가 아니라 그 뒤(C3 대기열) 쪽. 24%(m10b)에서도 같은 방향이었으나 원인 미확정이라 C1 효과로 주장하지 않음.
+
+**log ÷ doc, log ÷ rand**: 집계 표만 보면 log가 읽기 −20~51%, QPS +31~104%, 회차별 3/3으로 규칙 §4를 통과하는 것처럼 나옴. **이 결과는 쓰지 않음.** log는 doc·rand보다 20~40분 늦게 측정해 9회 중 8회가 빠른 상태에 걸렸고, 같은 회차라도 같은 시간대가 아니었음. 같은 상태 쌍만 보면 차이가 없음(log 느린 상태 1회 ÷ rand 같은 회차: QPS 1.04, total p95 1.00 / 둘 다 빠른 상태 2쌍: QPS 1.08~1.11, fetch p50 0.98). 규칙에 없던 "서버 상태" 교란을 결과를 본 뒤 판단한 것이므로 그 사실도 함께 적음.
+
+**예상(규칙 §5)과 비교**: E50·E75 중 하나는 P1을 만족(맞음, E75). 통과하면 BC1·all에서 doc이 덜 읽을 것(**틀림**, 같은 상태에서 차이 없음).
 
 ## 4. ConStore(로그 기반) 비교 — 2026-11-29
 판정 기준과 예상은 측정 전에 `pipeline-core/rules/C1_w14_ConStore_규칙.md`에 고정함.
@@ -153,6 +194,8 @@
 - 11/28 공지에서 "fetch p50 7ms, p95 150~260ms라 적중/미스 질의가 섞여 있다"고 했으나, 임준의 동시 1 측정에서 미스가 92~98%였음. 동시 실행의 셀 공유로 생긴 값을 질의별 적중으로 잘못 해석함.
 - 18:50에 m5 측정 도중 evict 재시작을 해서 rand/none 1개 실행이 무효가 됨(파이프라인이 재시작을 감지해 멈춤). 그 설정은 결과에 쓰지 않음.
 - 11/28 파일 경로 1회차만 보고 "BC1에서 QPS +35%"로 공유했고, 3회 결과로 "BC1 세 지표 3/3"이라고 공지함. 11/29 반복에서는 3~4/5로 재현이 약했음. 읽는 양은 그대로 재현됨.
+- E75 doc·rand 평균만 보고 "doc이 BC1·all에서 16~18% 더 읽는다"고 볼 뻔했음. rand 3회차 두 실행이 빠른 서버 상태에 걸려 질의당 읽기가 절반이었던 영향이었고, 실행별로 보면 같음.
+- E75 log 집계 표는 log가 모든 회차에서 유리하게 나왔지만, 측정 시간대가 달라 서버 상태가 섞인 결과였음(§3.4). 표를 그대로 옮기지 않음.
 - 11/29 결과를 볼 때 처음 보는 질문의 회차별 표를 본 쿼리 것으로 잘못 읽었다가 바로잡음(두 파일을 이어서 출력해 화면 아래가 두 번째 파일이었음). README 표는 각 파일에서 직접 옮김.
 
 ## 7. 재현
@@ -166,6 +209,13 @@ python experiments/c1_file_analyze.py --tag file
 python experiments/c1_file_driver.py --run runs/c1_milvus_cc.yaml --tag m10b --reps 3 \
   --set "experiment.admin_cache_setting=tiered C, 16GiB, high 0.0090 low 0.0088, nq_seq index mmap" --window "..."
 python experiments/c1_file_analyze.py --tag m10b
+# 중간 예산 (§3.4): 예산마다 확인 실행 → 통과하면 본 측정. log 컬렉션은 통과한 예산이 있을 때만 만듦
+python experiments/c1_cache_probe.py --tag e75 --window "..." \
+  --set "experiment.admin_cache_setting=tiered C, 16GiB, high 0.0217 low 0.0215 (본문 75%), nq_seq index mmap"
+python experiments/c1_file_driver.py --run runs/c1_milvus_cc.yaml --tag e75 --reps 3 --set "..." --window "..."
+python experiments/c1_milvus_log_collection.py
+python experiments/c1_file_driver.py --run runs/c1_milvus_cc.yaml --tag e75 --layouts log --reps 3 --set "..." --window "..."
+python experiments/c1_file_analyze.py --tag e75
 # ConStore (§4): 배치 만들기 + 본 쿼리·처음 보는 질문 측정 + BC1 추가 회차 + 집계를 한 번에
 CUDA_VISIBLE_DEVICES=0 python experiments/c1_build_log_layout.py
 bash experiments/run_constore_all.sh "YYYY-MM-DD HH:MM~YYYY-MM-DD HH:MM"
@@ -174,12 +224,14 @@ bash experiments/run_constore_all.sh "YYYY-MM-DD HH:MM~YYYY-MM-DD HH:MM"
 
 ## 8. 파일
 - `rules/C1_w14_ConStore_규칙.md`: ConStore 비교 판정 기준 (측정 전 고정)
-- `code/pipeline-core/experiments/`: `c1_file_driver.py`(배치 비교 드라이버), `c1_file_analyze.py`(집계 + 회차별 짝 비교), `c1_build_log_layout.py`(ConStore 배치), `run_constore_all.sh`(§4 한 번에 실행)
-- `code/pipeline-core/runs/`: `c1_file_cc.yaml`(파일 경로), `c1_milvus_cc.yaml`(Milvus 캐시 제한)
+- `rules/C1_w14_Milvus_중간예산_규칙.md`: 중간 예산 설정·판정 기준 (측정 전 고정)
+- `code/pipeline-core/experiments/`: `c1_file_driver.py`(배치 비교 드라이버), `c1_file_analyze.py`(집계 + 회차별 짝 비교), `c1_build_log_layout.py`(ConStore 배치), `run_constore_all.sh`(§4 한 번에 실행), `c1_cache_probe.py`(캐시 상태 확인 실행, P1~P3 판정), `c1_milvus_log_collection.py`(log 배치 Milvus 컬렉션 `w14c1_log` 만들기)
+- `code/pipeline-core/runs/`: `c1_file_cc.yaml`(파일 경로), `c1_milvus_cc.yaml`(Milvus 캐시 제한, 허용 컬렉션에 `w14c1_log` 추가)
 - `code/pipeline-core.patch`: 팀 파일 수정분 (`config.yaml` log 경로, `interfaces.py`, `modules/chunk_meta.py`·`modules/c1_jihyeon.py` log 배치 허용). 기존 동작은 그대로, C1 테스트 62/62 통과
 - `results/A_file_1128/`: §3.1 (tag `file`)
 - `results/B_milvus_cc_1128/`: §3.2·3.3 (tag `m10b` 본 결과, `mm_base` 기준, `m10`·`m113`·`m5` 실패한 설정, `diag_rand_all.txt` 캐시 상태 기록)
 - `results/C_constore_1129/`: §4 (tag `fseen`, `funseen`, 실행 로그, ConStore 배치 `meta.json`, 만들기 로그)
+- `results/D_milvus_midbudget_1129/`: §3.4 (tag `e75` 27개 실행, `probe_e50`·`probe_e75` 판정과 2초 간격 메트릭, `w14c1_log_milvus_meta.json`)
 - 각 폴더: `c1_<tag>_summary.md/csv`(집계), `c1_<tag>_manifest.json`(실행 목록), `runs/<실행 이름>/`(`summary.json`, `run_meta.json`)
 - 질의별 결과 `results.jsonl`과 저장소 파일(`log.bin` 등)은 크기 때문에 넣지 않음. 서버 `/workspace/jihyeon/vector-db/pipeline-core/results/`, `/workspace/jihyeon/c1_w14/log/`에 있음
 - 관리자 스위치 주소는 가림

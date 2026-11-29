@@ -47,6 +47,6 @@ run:
   warmup_s: 15
   duration_s: 20
   evaluate: false
-  milvus_allowed_load: [junlim/nq_seq, jihyeon/w13c1_doc, jihyeon/w13c1_rand]
+  milvus_allowed_load: [junlim/nq_seq, jihyeon/w13c1_doc, jihyeon/w13c1_rand, jihyeon/w14c1_log]
   allow_preloaded_targets: false
   reserved_window: null      # 드라이버의 --window로 넣음
