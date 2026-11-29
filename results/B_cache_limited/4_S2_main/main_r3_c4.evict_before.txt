@@ -1,0 +1,2 @@
+evict: high=0.0090 low=0.0088
+container memory.max: 16.00GiB

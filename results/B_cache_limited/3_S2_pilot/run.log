@@ -1,0 +1,46 @@
+== 지금 접속한 계정
+== 다른 계정의 프로세스 (CPU 순 상위 10개, %CPU는 시작 후 평균)
+  vdb01         811129    16:20:50  1.2 claude (인자 생략)
+  vdb01         788101    19:20:31  0.6 claude (인자 생략)
+  vdb01         166684 13-00:24:48  0.6 ugrep (인자 생략)
+  vdb01         253897  6-00:27:05  0.5 claude (인자 생략)
+  vdb01         290583  5-14:18:12  0.4 claude (인자 생략)
+  vdb01         439065  3-20:07:41  0.4 claude (인자 생략)
+  vdb01         166463 13-00:30:48  0.0 tmux (인자 생략)
+  vdb01         787068    19:31:53  0.0 -bash (인자 생략)
+  vdb01         810977    16:22:33  0.0 -bash (인자 생략)
+  vdb01         211865  6-15:04:01  0.0 -bash (인자 생략)
+== Milvus 활동 (10초 동안)
+  Milvus CPU 0.12코어 (기준 1.0)
+  요청 수 메트릭 없음 (CPU로만 판단)
+== 올라가 있는 컬렉션 (참고: 올라가 있다고 지금 쓰는 중이라는 뜻은 아님)
+  (없음)
+== 관리자 스위치: 지금 걸린 제한과 최근 기록 (참고)
+  target=milvus (mv-milvus)
+  memory.current 0.23GiB  memory.high max  memory.max 16.00GiB
+    anon           0.21GiB
+    file           0.00GiB
+    shmem          0.00GiB
+    file_mapped    0.00GiB
+    inactive_file  0.00GiB
+    active_file    0.00GiB
+  2026-11-28 18:02:43 <switch-host> milvus evict done: high=0.0057 low=0.0055 (mem=max iops=off); collections must be load()ed again
+  2026-11-28 18:33:44 <switch-host> milvus evict off  (begin)
+  2026-11-28 18:33:57 <switch-host> milvus evict done: off (mem=max iops=off); collections must be load()ed again
+  2026-11-29 00:40:27 <switch-host> milvus evict 0.0090 0.0088 (begin)
+  2026-11-29 00:40:39 <switch-host> milvus evict done: high=0.0090 low=0.0088 (mem=max iops=off); collections must be load()ed again
+==
+결과: 조용함. 측정해도 됩니다.
+00:41:03 start run_c3b mode=pilot sess=/workspace/junlim/c3b_runs/pilot_1129_0040 window=2026-11-29 09:00~2026-11-29 11:00 evict=0.0090 0.0088 dry=0
+049812dc  /workspace/junlim/c3b/run_c3b.sh
+3711e706  /workspace/junlim/c3b/c3_m3tracepq.py
+3711e706  /workspace/junlim/c3a2/pipeline-core/modules/c3_m3tracepq.py
+3e4aecb0  /workspace/junlim/c3a2/pipeline-core/main.py
+3d1b3eb8  /workspace/junlim/c3b/../c3a2/rec_c3a2.py
+evict: high=0.0090 low=0.0088
+container memory.max: 16.00GiB
+junlim/nq_seq load_state={'state': <LoadState: NotLoad>} indexes=['vec']
+  vec {'index_type': 'HNSW', 'mmap.enabled': 'true', 'M': '16', 'efConstruction': '200', 'metric_type': 'IP', 'field_name': 'vec', 'index_name': 'vec', 'total_rows': 1000000, 'indexed_rows': 1000000, 'pending_index_rows': 0, 'state': 'Finished'}
+00:41:05 ===== pilot_r0_c1
+00:42:12 pilot_r0_c1 종료 코드 0
+00:42:12 전체 끝
