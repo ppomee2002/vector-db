@@ -1,0 +1,16 @@
+ref_r1_D_c1	
+ref_r1_D_c12	
+ref_r1_D_c16	
+ref_r1_D_c2	
+ref_r1_D_c3	
+ref_r1_D_c4	
+ref_r1_D_c6	
+ref_r1_D_c8	
+ref_r1_R_c1	
+ref_r1_R_c12	
+ref_r1_R_c16	
+ref_r1_R_c2	
+ref_r1_R_c3	
+ref_r1_R_c4	
+ref_r1_R_c6	
+ref_r1_R_c8	

@@ -1,0 +1,107 @@
+10:50:26 start run_c3c mode=main reps=3 sess=/workspace/junlim/c3c_runs/main_1129_1050 window=2026-11-29 19:50~2026-11-29 22:30 rbps=15207236
+09561c03  /workspace/junlim/c3c/run_c3c.sh
+f2f6460a  /workspace/junlim/c3c/pipeline-core/modules/c3_m3trace.py
+8e11b34b  /workspace/junlim/c3c/pipeline-core/modules/c1_jihyeon.py
+3e4aecb0  /workspace/junlim/c3c/pipeline-core/main.py
+2ae67a0a  /workspace/junlim/c3c/pipeline-core/runs/c1_file_cc.yaml
+io.max: 7:1 rbps=15207236 wbps=max riops=max wiops=max
+10:50:26 회차 1 순서: 4:RD 12:DR 2:RD 8:RD 16:DR 1:RD 6:DR 3:DR
+10:50:26 ===== main_r1_R_c4
+10:51:19 main_r1_R_c4 종료 코드 0
+10:51:19 ===== main_r1_D_c4
+10:52:12 main_r1_D_c4 종료 코드 0
+10:52:12 ===== main_r1_D_c12
+10:53:06 main_r1_D_c12 종료 코드 0
+10:53:06 ===== main_r1_R_c12
+10:53:59 main_r1_R_c12 종료 코드 0
+10:53:59 ===== main_r1_R_c2
+10:54:52 main_r1_R_c2 종료 코드 0
+10:54:53 ===== main_r1_D_c2
+10:55:46 main_r1_D_c2 종료 코드 0
+10:55:46 ===== main_r1_R_c8
+10:56:39 main_r1_R_c8 종료 코드 0
+10:56:40 ===== main_r1_D_c8
+10:57:34 main_r1_D_c8 종료 코드 0
+10:57:34 ===== main_r1_D_c16
+10:58:28 main_r1_D_c16 종료 코드 0
+10:58:28 ===== main_r1_R_c16
+10:59:21 main_r1_R_c16 종료 코드 0
+10:59:21 ===== main_r1_R_c1
+11:00:14 main_r1_R_c1 종료 코드 0
+11:00:14 ===== main_r1_D_c1
+11:01:07 main_r1_D_c1 종료 코드 0
+11:01:07 ===== main_r1_D_c6
+11:02:01 main_r1_D_c6 종료 코드 0
+11:02:01 ===== main_r1_R_c6
+11:02:54 main_r1_R_c6 종료 코드 0
+11:02:55 ===== main_r1_D_c3
+11:03:48 main_r1_D_c3 종료 코드 0
+11:03:48 ===== main_r1_R_c3
+11:04:42 main_r1_R_c3 종료 코드 0
+11:04:42 회차 2 순서: 8:RD 4:DR 6:RD 2:RD 3:RD 12:DR 16:RD 1:RD
+11:04:42 ===== main_r2_R_c8
+11:05:35 main_r2_R_c8 종료 코드 0
+11:05:35 ===== main_r2_D_c8
+11:06:29 main_r2_D_c8 종료 코드 0
+11:06:29 ===== main_r2_D_c4
+11:07:22 main_r2_D_c4 종료 코드 0
+11:07:23 ===== main_r2_R_c4
+11:08:16 main_r2_R_c4 종료 코드 0
+11:08:16 ===== main_r2_R_c6
+11:09:09 main_r2_R_c6 종료 코드 0
+11:09:09 ===== main_r2_D_c6
+11:10:03 main_r2_D_c6 종료 코드 0
+11:10:03 ===== main_r2_R_c2
+11:10:56 main_r2_R_c2 종료 코드 0
+11:10:56 ===== main_r2_D_c2
+11:11:50 main_r2_D_c2 종료 코드 0
+11:11:50 ===== main_r2_R_c3
+11:12:43 main_r2_R_c3 종료 코드 0
+11:12:43 ===== main_r2_D_c3
+11:13:37 main_r2_D_c3 종료 코드 0
+11:13:37 ===== main_r2_D_c12
+11:14:31 main_r2_D_c12 종료 코드 0
+11:14:31 ===== main_r2_R_c12
+11:15:24 main_r2_R_c12 종료 코드 0
+11:15:24 ===== main_r2_R_c16
+11:16:18 main_r2_R_c16 종료 코드 0
+11:16:18 ===== main_r2_D_c16
+11:17:12 main_r2_D_c16 종료 코드 0
+11:17:12 ===== main_r2_R_c1
+11:18:05 main_r2_R_c1 종료 코드 0
+11:18:05 ===== main_r2_D_c1
+11:18:58 main_r2_D_c1 종료 코드 0
+11:18:58 회차 3 순서: 1:DR 8:RD 16:DR 3:RD 2:RD 12:DR 6:RD 4:DR
+11:18:58 ===== main_r3_D_c1
+11:19:51 main_r3_D_c1 종료 코드 0
+11:19:51 ===== main_r3_R_c1
+11:20:44 main_r3_R_c1 종료 코드 0
+11:20:44 ===== main_r3_R_c8
+11:21:37 main_r3_R_c8 종료 코드 0
+11:21:37 ===== main_r3_D_c8
+11:22:31 main_r3_D_c8 종료 코드 0
+11:22:31 ===== main_r3_D_c16
+11:23:26 main_r3_D_c16 종료 코드 0
+11:23:26 ===== main_r3_R_c16
+11:24:22 main_r3_R_c16 종료 코드 0
+11:24:22 ===== main_r3_R_c3
+11:25:16 main_r3_R_c3 종료 코드 0
+11:25:16 ===== main_r3_D_c3
+11:26:10 main_r3_D_c3 종료 코드 0
+11:26:10 ===== main_r3_R_c2
+11:27:05 main_r3_R_c2 종료 코드 0
+11:27:05 ===== main_r3_D_c2
+11:28:00 main_r3_D_c2 종료 코드 0
+11:28:00 ===== main_r3_D_c12
+11:28:55 main_r3_D_c12 종료 코드 0
+11:28:55 ===== main_r3_R_c12
+11:29:50 main_r3_R_c12 종료 코드 0
+11:29:50 ===== main_r3_R_c6
+11:30:46 main_r3_R_c6 종료 코드 0
+11:30:46 ===== main_r3_D_c6
+11:31:41 main_r3_D_c6 종료 코드 0
+11:31:41 ===== main_r3_D_c4
+11:32:35 main_r3_D_c4 종료 코드 0
+11:32:35 ===== main_r3_R_c4
+11:33:30 main_r3_R_c4 종료 코드 0
+11:33:30 전체 끝

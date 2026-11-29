@@ -1,0 +1,41 @@
+09:30:59 start run_c3c mode=ref reps=1 sess=/workspace/junlim/c3c_runs/ref_1129_0930 window=2026-11-29 18:20~2026-11-29 19:30 rbps=none
+09561c03  /workspace/junlim/c3c/run_c3c.sh
+f2f6460a  /workspace/junlim/c3c/pipeline-core/modules/c3_m3trace.py
+8e11b34b  /workspace/junlim/c3c/pipeline-core/modules/c1_jihyeon.py
+3e4aecb0  /workspace/junlim/c3c/pipeline-core/main.py
+2ae67a0a  /workspace/junlim/c3c/pipeline-core/runs/c1_file_cc.yaml
+io.max: 
+09:30:59 회차 1 순서: 4:RD 12:DR 2:RD 8:RD 16:DR 1:RD 6:DR 3:DR
+09:30:59 ===== ref_r1_R_c4
+09:31:52 ref_r1_R_c4 종료 코드 0
+09:31:52 ===== ref_r1_D_c4
+09:32:46 ref_r1_D_c4 종료 코드 0
+09:32:46 ===== ref_r1_D_c12
+09:33:41 ref_r1_D_c12 종료 코드 0
+09:33:41 ===== ref_r1_R_c12
+09:34:36 ref_r1_R_c12 종료 코드 0
+09:34:36 ===== ref_r1_R_c2
+09:35:29 ref_r1_R_c2 종료 코드 0
+09:35:29 ===== ref_r1_D_c2
+09:36:22 ref_r1_D_c2 종료 코드 0
+09:36:22 ===== ref_r1_R_c8
+09:37:17 ref_r1_R_c8 종료 코드 0
+09:37:17 ===== ref_r1_D_c8
+09:38:11 ref_r1_D_c8 종료 코드 0
+09:38:11 ===== ref_r1_D_c16
+09:39:06 ref_r1_D_c16 종료 코드 0
+09:39:06 ===== ref_r1_R_c16
+09:40:01 ref_r1_R_c16 종료 코드 0
+09:40:01 ===== ref_r1_R_c1
+09:40:54 ref_r1_R_c1 종료 코드 0
+09:40:54 ===== ref_r1_D_c1
+09:41:47 ref_r1_D_c1 종료 코드 0
+09:41:47 ===== ref_r1_D_c6
+09:42:42 ref_r1_D_c6 종료 코드 0
+09:42:42 ===== ref_r1_R_c6
+09:43:35 ref_r1_R_c6 종료 코드 0
+09:43:35 ===== ref_r1_D_c3
+09:44:29 ref_r1_D_c3 종료 코드 0
+09:44:29 ===== ref_r1_R_c3
+09:45:23 ref_r1_R_c3 종료 코드 0
+09:45:23 전체 끝
