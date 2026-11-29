@@ -1,0 +1,62 @@
+== 지금 접속한 계정
+== 다른 계정의 프로세스 (CPU 순 상위 10개, %CPU는 시작 후 평균)
+  vdb01         811129    09:47:08  1.7 claude (인자 생략)
+  vdb01         788101    12:46:49  0.8 claude (인자 생략)
+  vdb01         166684 12-17:51:06  0.6 ugrep (인자 생략)
+  vdb01         253897  5-17:53:23  0.5 claude (인자 생략)
+  vdb01         290583  5-07:44:30  0.4 claude (인자 생략)
+  vdb01         439065  3-13:33:59  0.4 claude (인자 생략)
+  vdb01         166463 12-17:57:06  0.0 tmux (인자 생략)
+  vdb01         787068    12:58:11  0.0 -bash (인자 생략)
+  vdb01         810977    09:48:51  0.0 -bash (인자 생략)
+  vdb01         211865  6-08:30:19  0.0 -bash (인자 생략)
+== Milvus 활동 (10초 동안)
+  Milvus CPU 0.10코어 (기준 1.0)
+  요청 0.0건/초 (기준 5)
+== 올라가 있는 컬렉션 (참고: 올라가 있다고 지금 쓰는 중이라는 뜻은 아님)
+  (없음)
+== 관리자 스위치: 지금 걸린 제한과 최근 기록 (참고)
+  target=milvus (mv-milvus)
+  memory.current 0.40GiB  memory.high max  memory.max 16.00GiB
+    anon           0.37GiB
+    file           0.00GiB
+    shmem          0.00GiB
+    file_mapped    0.00GiB
+    inactive_file  0.00GiB
+    active_file    0.00GiB
+  2026-11-28 16:15:42 <switch-host> milvus evict done: off (mem=max iops=off); collections must be load()ed again
+  2026-11-28 16:15:43 <switch-host> milvus reset
+  2026-11-28 16:15:46 <switch-host> milvus reset
+  2026-11-28 18:02:30 <switch-host> milvus evict 0.0057 0.0055 (begin)
+  2026-11-28 18:02:43 <switch-host> milvus evict done: high=0.0057 low=0.0055 (mem=max iops=off); collections must be load()ed again
+==
+결과: 조용함. 측정해도 됩니다.
+18:07:21 start run_c3b mode=main sess=/workspace/junlim/c3b_runs/main_1128_1807 window=2026-11-29 02:10~2026-11-29 05:30 evict=0.0057 0.0055 dry=0
+049812dc  /workspace/junlim/c3b/run_c3b.sh
+3711e706  /workspace/junlim/c3b/c3_m3tracepq.py
+3711e706  /workspace/junlim/c3a2/pipeline-core/modules/c3_m3tracepq.py
+3e4aecb0  /workspace/junlim/c3a2/pipeline-core/main.py
+3d1b3eb8  /workspace/junlim/c3b/../c3a2/rec_c3a2.py
+evict: high=0.0057 low=0.0055
+container memory.max: 16.00GiB
+junlim/nq_seq load_state={'state': <LoadState: NotLoad>} indexes=['vec']
+  vec {'index_type': 'HNSW', 'mmap.enabled': 'true', 'M': '16', 'efConstruction': '200', 'metric_type': 'IP', 'field_name': 'vec', 'index_name': 'vec', 'total_rows': 1000000, 'indexed_rows': 1000000, 'pending_index_rows': 0, 'state': 'Finished'}
+18:07:24 ===== main_r1_c1
+18:08:30 main_r1_c1 종료 코드 0
+18:08:31 ===== main_r1_c4
+18:09:38 main_r1_c4 종료 코드 0
+18:09:38 ===== main_r1_c8
+18:10:45 main_r1_c8 종료 코드 0
+18:10:45 ===== main_r2_c4
+18:11:51 main_r2_c4 종료 코드 0
+18:11:52 ===== main_r2_c8
+18:12:59 main_r2_c8 종료 코드 0
+18:12:59 ===== main_r2_c1
+18:14:05 main_r2_c1 종료 코드 0
+18:14:06 ===== main_r3_c8
+18:15:13 main_r3_c8 종료 코드 0
+18:15:13 ===== main_r3_c1
+18:16:20 main_r3_c1 종료 코드 0
+18:16:21 ===== main_r3_c4
+18:17:27 main_r3_c4 종료 코드 0
+18:17:28 전체 끝

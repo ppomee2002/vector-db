@@ -1,0 +1,9 @@
+{
+ "K": 12,
+ "T": "scalar_field/memory",
+ "measured_T_miss_total": 3576236568.0,
+ "model_miss_total": 3544186880,
+ "pilot": "pilot_r0_c1",
+ "predicted_miss_fraction_at_K": 0.9322033898305084,
+ "n_queries": 202
+}

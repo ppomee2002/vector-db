@@ -1,0 +1,2 @@
+junlim/nq_seq load_state={'state': <LoadState: NotLoad>} indexes=['vec']
+  vec {'index_type': 'HNSW', 'mmap.enabled': 'true', 'M': '16', 'efConstruction': '200', 'metric_type': 'IP', 'field_name': 'vec', 'index_name': 'vec', 'total_rows': 1000000, 'indexed_rows': 1000000, 'pending_index_rows': 0, 'state': 'Finished'}

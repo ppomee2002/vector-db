@@ -1,0 +1,50 @@
+== 지금 접속한 계정
+== 다른 계정의 프로세스 (CPU 순 상위 10개, %CPU는 시작 후 평균)
+  vdb01         811129    08:58:06  1.9 claude (인자 생략)
+  vdb01         788101    11:57:46  0.8 claude (인자 생략)
+  vdb01         166684 12-17:02:03  0.6 ugrep (인자 생략)
+  vdb01         253897  5-17:04:20  0.5 claude (인자 생략)
+  vdb01         290583  5-06:55:27  0.4 claude (인자 생략)
+  vdb01         439065  3-12:44:56  0.4 claude (인자 생략)
+  vdb01         166463 12-17:08:03  0.0 tmux (인자 생략)
+  vdb01         787068    12:09:08  0.0 -bash (인자 생략)
+  vdb01         810977    08:59:48  0.0 -bash (인자 생략)
+  vdb01         211865  6-07:41:16  0.0 -bash (인자 생략)
+== Milvus 활동 (10초 동안)
+  Milvus CPU 0.10코어 (기준 1.0)
+  요청 0.0건/초 (기준 5)
+== 올라가 있는 컬렉션 (참고: 올라가 있다고 지금 쓰는 중이라는 뜻은 아님)
+  (없음)
+== 관리자 스위치: 지금 걸린 제한과 최근 기록 (참고)
+  target=milvus (mv-milvus)
+  memory.current 0.71GiB  memory.high max  memory.max 16.00GiB
+    anon           0.68GiB
+    file           0.00GiB
+    shmem          0.00GiB
+    file_mapped    0.00GiB
+    inactive_file  0.00GiB
+    active_file    0.00GiB
+  2026-11-28 15:44:48 <switch-host> milvus evict done: high=0.0057 low=0.0055 (mem=max iops=off); collections must be load()ed again
+  2026-11-28 16:15:29 <switch-host> milvus evict off  (begin)
+  2026-11-28 16:15:42 <switch-host> milvus evict done: off (mem=max iops=off); collections must be load()ed again
+  2026-11-28 16:15:43 <switch-host> milvus reset
+  2026-11-28 16:15:46 <switch-host> milvus reset
+==
+결과: 조용함. 측정해도 됩니다.
+17:18:19 start run_c3b mode=calib sess=/workspace/junlim/c3b_runs/calib_1128_1718 window=2026-11-29 02:10~2026-11-29 04:40 evict=off dry=0
+049812dc  /workspace/junlim/c3b/run_c3b.sh
+3711e706  /workspace/junlim/c3b/c3_m3tracepq.py
+3711e706  /workspace/junlim/c3a2/pipeline-core/modules/c3_m3tracepq.py
+3e4aecb0  /workspace/junlim/c3a2/pipeline-core/main.py
+3d1b3eb8  /workspace/junlim/c3b/../c3a2/rec_c3a2.py
+evict: off
+container memory.max: 16.00GiB
+junlim/nq_seq load_state={'state': <LoadState: NotLoad>} indexes=['vec']
+  vec {'index_type': 'HNSW', 'mmap.enabled': 'true', 'M': '16', 'efConstruction': '200', 'metric_type': 'IP', 'field_name': 'vec', 'index_name': 'vec', 'total_rows': 1000000, 'indexed_rows': 1000000, 'pending_index_rows': 0, 'state': 'Finished'}
+17:18:21 ===== calib_r0_c1
+17:19:29 calib_r0_c1 종료 코드 0
+17:19:29 ===== calib_r0_c4
+17:20:38 calib_r0_c4 종료 코드 0
+17:20:39 ===== calib_r0_c8
+17:21:48 calib_r0_c8 종료 코드 0
+17:21:48 전체 끝
