@@ -1,0 +1,11 @@
+
+===== [02:39:50] 1. ConStore 배치 만들기
+이미 있음 → 건너뜀
+
+===== [02:39:50] 2. 본 쿼리(c2x_test) 3회
+layouts=('doc', 'rand', 'log') policies=('none', 'BC1', 'all')
+run=runs/c1_file_cc.yaml tag=fseen source={'doc': '/workspace/jihyeon/c1_w13/store/doc.bin', 'rand': '/workspace/jihyeon/c1_w13/store/rand.bin', 'log': '/workspace/jihyeon/c1_w14/log/log.bin'} device=loop1 window=2026-11-29 11:40~2026-11-29 14:00 reps=3
+[11:39:50] rep1 doc/none
+    [abort] 예약 시간대 확인 실패: 예약 시간대 밖: 지금 2026-11-29 11:39 KST, 시간대 11-29 11:40~11-29 14:00
+[stop] rep1 doc/none 종료 코드 7 → 남은 조건 실행 안 함
+[멈춤] 종료 코드 7

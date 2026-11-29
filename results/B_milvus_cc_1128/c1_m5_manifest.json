@@ -1,0 +1,50 @@
+[
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "none",
+  "rc": 0,
+  "tag": "m5",
+  "run": "runs/c1_milvus_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1m5_r1_doc_none_20261128_184618",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1m5_r1_doc_none.log",
+  "device": null,
+  "busy_before_mbps": null
+ },
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "BC1",
+  "rc": 0,
+  "tag": "m5",
+  "run": "runs/c1_milvus_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1m5_r1_doc_BC1_20261128_184726",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1m5_r1_doc_BC1.log",
+  "device": null,
+  "busy_before_mbps": null
+ },
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "all",
+  "rc": 0,
+  "tag": "m5",
+  "run": "runs/c1_milvus_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1m5_r1_doc_all_20261128_184832",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1m5_r1_doc_all.log",
+  "device": null,
+  "busy_before_mbps": null
+ },
+ {
+  "rep": 1,
+  "layout": "rand",
+  "policy": "none",
+  "rc": 6,
+  "tag": "m5",
+  "run": "runs/c1_milvus_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1m5_r1_rand_none_20261128_184939",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1m5_r1_rand_none.log",
+  "device": null,
+  "busy_before_mbps": null
+ }
+]

@@ -1,0 +1,49 @@
+# C1 담당(김지현) 14주차 경향 확인: 통합 파이프라인에서 본문을 파일 저장소(O_DIRECT)로 읽어 실제 디스크 I/O가 나는 조건.
+# - 공유 Milvus는 eviction이 꺼져 있어(11-27 메트릭: watermark 0, evicted 0) 재시작 없이는 캐시 제한을 못 만든다.
+#   그동안 본문은 파일 저장소에서 O_DIRECT로 읽어 매 질의 실제 디스크 읽기를 만든다(= 캐시 예산 0%인 극단 조건).
+# - 검색은 junlim/nq_seq(warm, 팀 공통). 본문만 /workspace/jihyeon/c1_w13/store/{doc,rand}.bin.
+# - experiment.cache_condition은 warm으로 둔다: cache_constrained 유효 판정은 Milvus 저장소 메트릭 기준이라
+#   파일 경로에서는 항상 "실제 I/O 없음"으로 나온다. 물리 I/O 근거는 FetchStats(blocks, device_bytes)와
+#   드라이버가 잰 /proc/diskstats 차이로 따로 본다(c1_file_driver.py, c1_file_analyze.py).
+# - C3 비교용이 아님(DESIGN.md: 파일 경로 스레드 풀은 숨은 동시성 상한). file_threads(16) >= clients(16)로 둬서
+#   스레드 풀이 C3 cap(8)이나 clients보다 먼저 막지 않게 한다.
+# 실행: experiments/c1_file_driver.py 가 조건(layout × policy)을 바꿔 가며 main.py를 부른다.
+#   단독 실행 예: python main.py --run runs/c1_file_cc.yaml --set c1.layout=doc --set c2.policy=BC1 \
+#                 --set "run.reserved_window=2026-11-28 14:00~2026-11-28 16:00"
+c1:
+  impl: layout_jihyeon
+  backend: file
+  layout: doc                # 드라이버가 doc / rand로 바꿈
+  file_threads: 16
+  file_direct: true          # O_DIRECT: 페이지 캐시를 거치지 않음 → 매 읽기가 디스크
+  fetch_mode: batch          # 붙은 4KB 블록을 pread 한 번으로 (묶어 읽기)
+
+c2:
+  impl: bc1_v1
+  policy: BC1                # 드라이버가 none / BC1 / all로 바꿈
+
+c3:
+  impl: m7_junlim
+  mode: m7
+  cap: 8
+  clients: 16                # 64는 Milvus 종료 원인 확인 전이라 쓰지 않음(DESIGN.md 8절)
+
+ann:
+  search_topk: 10
+  context_topk: 10
+  ef: 64
+
+experiment:
+  cache_condition: warm
+  admin_cache_setting: "Milvus 기본 설정(eviction off). 본문은 파일 저장소 O_DIRECT, 캐시 0%"
+
+run:
+  name: c1_file_cc
+  purpose: measure
+  query_set: nq_test_real    # 성능 측정용 3,452개, seed 42 순환
+  n_queries: null
+  max_queries: null          # 시간 기반: 예열 5초 + 측정 20초 (c3 기본값)
+  evaluate: false            # 성능 측정. 본문 조회는 실제로 함
+  milvus_allowed_load: [junlim/nq_seq]
+  allow_preloaded_targets: false
+  reserved_window: null      # 단톡방에 공지한 시간. 드라이버의 --window로 넣음

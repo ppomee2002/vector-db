@@ -1,0 +1,52 @@
+# C1 담당(김지현) 14주차 본 실험: Milvus 캐시 예산을 제한한 상태(cache_constrained)에서 연속 질의.
+# 전제: 관리자(유나)가 Milvus를 tiered 설정 C로 재시작한 상태
+#   QUERYNODE_SEGCORE_TIEREDSTORAGE_WARMUP_SCALARFIELD=disable
+#   QUERYNODE_SEGCORE_TIEREDSTORAGE_EVICTIONENABLED=true
+#   QUERYNODE_SEGCORE_TIEREDSTORAGE_BACKGROUNDEVICTIONENABLED=true
+#   QUERYNODE_SEGCORE_TIEREDSTORAGE_MEMORY{HIGH,LOW}WATERMARKRATIO=<예산>
+#   재시작 뒤 메트릭 internal_cache_high_watermark_bytes{location="memory"} > 0 인지 먼저 확인.
+# - 검색: junlim/nq_seq. 본문: jihyeon/w13c1_doc vs w13c1_rand (설정이 같은 본문 전용 컬렉션끼리 비교.
+#   13주차 B2의 nq_seq vs w13c1_rand 비교는 조회 경로가 달라 섞였음).
+# - 물리 I/O 근거: 실행 메타 storage_read_delta(측정 구간 cache_cell_access_miss_bytes 차이, 서버 전체 값).
+#   scalar_field = 본문, vector_index = 검색 인덱스. 유효 판정은 main.py가 함(> 1 MiB).
+# - 실행마다 MilvusGuard가 load → 측정 → release. load 직후 캐시가 비어 있으므로 예열을 15초로 늘려
+#   측정 구간이 "예산이 찬 정상 상태"가 되게 한다.
+# 실행: python experiments/c1_file_driver.py --run runs/c1_milvus_cc.yaml --tag m5 --window "..."
+c1:
+  impl: layout_jihyeon
+  backend: milvus
+  layout: doc                # 드라이버가 doc / rand로 바꿈
+  fetch_mode: batch          # 질문당 한 번에 요청
+  batch_impl: query_pk_in    # B0와 같은 조회
+
+c2:
+  impl: bc1_v1
+  policy: BC1                # 드라이버가 none / BC1 / all로 바꿈
+
+c3:
+  impl: m7_junlim
+  mode: m7
+  cap: 8
+  clients: 16                # 64는 Milvus 종료 원인 확인 전이라 쓰지 않음
+
+ann:
+  search_topk: 10
+  context_topk: 10
+  ef: 64
+
+experiment:
+  cache_condition: cache_constrained
+  admin_cache_setting: "tiered 설정 C, watermark=<재시작 때 값으로 --set>"
+
+run:
+  name: c1_milvus_cc
+  purpose: measure
+  query_set: nq_test_real
+  n_queries: null
+  max_queries: null
+  warmup_s: 15
+  duration_s: 20
+  evaluate: false
+  milvus_allowed_load: [junlim/nq_seq, jihyeon/w13c1_doc, jihyeon/w13c1_rand]
+  allow_preloaded_targets: false
+  reserved_window: null      # 드라이버의 --window로 넣음

@@ -1,0 +1,132 @@
+11:09:18
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:20
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:23
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:25
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:27
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:29
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:31
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:33
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:35
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:37
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:39
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:41
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:43
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:45
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:47
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:49
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:51
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:53
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:55
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:57
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:09:59
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:10:02
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:10:04
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:10:06
+internal_cache_evicted_bytes_total{location="memory"} 7.6710421862e+10
+11:10:08
+internal_cache_evicted_bytes_total{location="memory"} 7.6717461766e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 1.2256592e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 8.960096e+06
+11:10:10
+internal_cache_evicted_bytes_total{location="memory"} 7.6717461766e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 2.4960096e+07
+11:10:12
+internal_cache_evicted_bytes_total{location="memory"} 7.6791361509e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 3.82174486e+08
+11:10:14
+internal_cache_evicted_bytes_total{location="memory"} 7.7448287313e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:16
+internal_cache_evicted_bytes_total{location="memory"} 7.8105485833e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:18
+internal_cache_evicted_bytes_total{location="memory"} 7.8762657826e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 3.7377413e+08
+11:10:20
+internal_cache_evicted_bytes_total{location="memory"} 7.941984393e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:22
+internal_cache_evicted_bytes_total{location="memory"} 8.0077014683e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:24
+internal_cache_evicted_bytes_total{location="memory"} 8.073420076e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:26
+internal_cache_evicted_bytes_total{location="memory"} 8.1389616514e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:28
+internal_cache_evicted_bytes_total{location="memory"} 8.2046803308e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:31
+internal_cache_evicted_bytes_total{location="memory"} 8.270400204e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:33
+internal_cache_evicted_bytes_total{location="memory"} 8.3361185747e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:35
+internal_cache_evicted_bytes_total{location="memory"} 8.4016589053e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:37
+internal_cache_evicted_bytes_total{location="memory"} 8.4673790987e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:39
+internal_cache_evicted_bytes_total{location="memory"} 8.5330992573e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:41
+internal_cache_evicted_bytes_total{location="memory"} 8.5987950799e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:43
+internal_cache_evicted_bytes_total{location="memory"} 8.6645163946e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.53405075e+08
+11:10:45
+internal_cache_evicted_bytes_total{location="memory"} 8.7302115118e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 4.03129969e+08
+11:10:47
+internal_cache_evicted_bytes_total{location="memory"} 8.7579561496e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 1.25683591e+08
+11:10:49
+internal_cache_evicted_bytes_total{location="memory"} 8.7579561496e+10
+internal_cache_loaded_bytes{data_type="other",location="memory"} 2.4512696e+07
+internal_cache_loaded_bytes{data_type="scalar_field",location="memory"} 1.25683591e+08

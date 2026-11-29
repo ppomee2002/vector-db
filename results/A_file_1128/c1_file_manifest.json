@@ -1,0 +1,314 @@
+[
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "none",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_doc_none_20261127_232531",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_doc_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 477712384,
+   "reads": 87066,
+   "wall_s": 54.9,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "BC1",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_doc_BC1_20261127_232631",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_doc_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 390234112,
+   "reads": 66288,
+   "wall_s": 55.3,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 1,
+  "layout": "doc",
+  "policy": "all",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_doc_all_20261127_232732",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_doc_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 509853696,
+   "reads": 81085,
+   "wall_s": 54.3,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 1,
+  "layout": "rand",
+  "policy": "none",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_rand_none_20261127_232831",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_rand_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 565424128,
+   "reads": 125629,
+   "wall_s": 54.7,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 1,
+  "layout": "rand",
+  "policy": "BC1",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_rand_BC1_20261127_232931",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_rand_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 761794560,
+   "reads": 169462,
+   "wall_s": 55.2,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 1,
+  "layout": "rand",
+  "policy": "all",
+  "rc": 0,
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r1_rand_all_20261127_233031",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r1_rand_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 758272000,
+   "reads": 168501,
+   "wall_s": 54.6,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "rand",
+  "policy": "all",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_rand_all_20261128_203218",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_rand_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 1507475456,
+   "reads": 335125,
+   "wall_s": 54.9,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "rand",
+  "policy": "BC1",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_rand_BC1_20261128_203318",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_rand_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 598183936,
+   "reads": 133042,
+   "wall_s": 54.8,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "rand",
+  "policy": "none",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_rand_none_20261128_203417",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_rand_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 589234176,
+   "reads": 130909,
+   "wall_s": 54.9,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "doc",
+  "policy": "all",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_doc_all_20261128_203517",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_doc_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 378458112,
+   "reads": 60189,
+   "wall_s": 55.4,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "doc",
+  "policy": "BC1",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_doc_BC1_20261128_203618",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_doc_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 482762752,
+   "reads": 82023,
+   "wall_s": 54.8,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 2,
+  "layout": "doc",
+  "policy": "none",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r2_doc_none_20261128_203718",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r2_doc_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 481873920,
+   "reads": 87821,
+   "wall_s": 55.3,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "doc",
+  "policy": "BC1",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_doc_BC1_20261128_203818",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_doc_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 476913664,
+   "reads": 81014,
+   "wall_s": 55.2,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "doc",
+  "policy": "all",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_doc_all_20261128_203918",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_doc_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 364314624,
+   "reads": 57929,
+   "wall_s": 55.6,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "doc",
+  "policy": "none",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_doc_none_20261128_204019",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_doc_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 374824960,
+   "reads": 68309,
+   "wall_s": 55.0,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "rand",
+  "policy": "none",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_rand_none_20261128_204119",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_rand_none.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 549945344,
+   "reads": 122208,
+   "wall_s": 55.1,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "rand",
+  "policy": "all",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_rand_all_20261128_204219",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_rand_all.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 757518336,
+   "reads": 168418,
+   "wall_s": 55.6,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ },
+ {
+  "rep": 3,
+  "layout": "rand",
+  "policy": "BC1",
+  "rc": 0,
+  "tag": "file",
+  "run": "runs/c1_file_cc.yaml",
+  "out": "/workspace/jihyeon/vector-db/pipeline-core/results/c1f_r3_rand_BC1_20261128_204319",
+  "log": "/workspace/jihyeon/vector-db/pipeline-core/logs/c1f_r3_rand_BC1.log",
+  "device": "loop1",
+  "busy_before_mbps": 0.0,
+  "diskstats": {
+   "read_bytes": 1144115200,
+   "reads": 254446,
+   "wall_s": 54.1,
+   "note": "main.py 전체 구간(ChunkMeta 로드·예열 포함). 다른 사용자 읽기도 섞일 수 있음"
+  }
+ }
+]

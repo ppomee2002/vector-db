@@ -1,0 +1,503 @@
+
+===== [02:40:18] 1. ConStore 배치 만들기
+이미 있음 → 건너뜀
+
+===== [02:40:18] 2. 본 쿼리(c2x_test) 3회
+layouts=('doc', 'rand', 'log') policies=('none', 'BC1', 'all')
+run=runs/c1_file_cc.yaml tag=fseen source={'doc': '/workspace/jihyeon/c1_w13/store/doc.bin', 'rand': '/workspace/jihyeon/c1_w13/store/rand.bin', 'log': '/workspace/jihyeon/c1_w14/log/log.bin'} device=loop1 window=2026-11-29 11:35~2026-11-29 14:00 reps=3
+[11:40:18] rep1 doc/none
+      preflight ok: server loaded=None, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10384, "n_measured": 8362, "n_error": 0, "qps": 418.1, "strict_qps": 417.7}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:41:17] rep1 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12389, "n_measured": 10428, "n_error": 0, "qps": 521.4, "strict_qps": 521.0}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:42:18] rep1 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12810, "n_measured": 10772, "n_error": 0, "qps": 538.6, "strict_qps": 538.2}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:43:19] rep1 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11275, "n_measured": 9393, "n_error": 0, "qps": 469.65, "strict_qps": 469.25}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:44:18] rep1 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11454, "n_measured": 9559, "n_error": 0, "qps": 477.95, "strict_qps": 477.55}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:45:17] rep1 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 6065, "n_measured": 4865, "n_error": 0, "qps": 243.25, "strict_qps": 242.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:46:17] rep1 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11784, "n_measured": 9468, "n_error": 0, "qps": 473.4, "strict_qps": 473.0}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:47:18] rep1 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12956, "n_measured": 10723, "n_error": 0, "qps": 536.15, "strict_qps": 535.75}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:48:17] rep1 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 13298, "n_measured": 10227, "n_error": 0, "qps": 511.35, "strict_qps": 510.95}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:49:16] rep2 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 13387, "n_measured": 11290, "n_error": 0, "qps": 564.5, "strict_qps": 564.1}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:50:18] rep2 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14051, "n_measured": 11842, "n_error": 0, "qps": 592.1, "strict_qps": 591.7}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:51:17] rep2 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 19416, "n_measured": 15244, "n_error": 0, "qps": 762.2, "strict_qps": 761.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:52:17] rep2 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10406, "n_measured": 8200, "n_error": 0, "qps": 410.0, "strict_qps": 409.6}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:53:17] rep2 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10299, "n_measured": 8785, "n_error": 0, "qps": 439.25, "strict_qps": 438.85}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:54:17] rep2 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 13069, "n_measured": 10933, "n_error": 0, "qps": 546.65, "strict_qps": 546.25}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:55:17] rep2 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14205, "n_measured": 12011, "n_error": 0, "qps": 600.55, "strict_qps": 600.15}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:56:18] rep2 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11866, "n_measured": 8962, "n_error": 0, "qps": 448.1, "strict_qps": 447.7}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:57:18] rep2 doc/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 15348, "n_measured": 12960, "n_error": 0, "qps": 648.0, "strict_qps": 647.6}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:58:17] rep3 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12243, "n_measured": 10267, "n_error": 0, "qps": 513.35, "strict_qps": 512.95}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[11:59:17] rep3 doc/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9915, "n_measured": 7972, "n_error": 0, "qps": 398.6, "strict_qps": 398.2}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:00:18] rep3 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11837, "n_measured": 9759, "n_error": 0, "qps": 487.95, "strict_qps": 487.55}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:01:17] rep3 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 17101, "n_measured": 13517, "n_error": 0, "qps": 675.85, "strict_qps": 675.5}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:02:16] rep3 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 7238, "n_measured": 5114, "n_error": 0, "qps": 255.7, "strict_qps": 255.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:03:16] rep3 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11305, "n_measured": 8573, "n_error": 0, "qps": 428.65, "strict_qps": 428.25}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:04:16] rep3 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9852, "n_measured": 7784, "n_error": 0, "qps": 389.2, "strict_qps": 388.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:05:17] rep3 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 16335, "n_measured": 12700, "n_error": 0, "qps": 635.0, "strict_qps": 634.6}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:06:17] rep3 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9787, "n_measured": 7936, "n_error": 0, "qps": 396.8, "strict_qps": 396.4}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[done] manifest=/workspace/jihyeon/vector-db/pipeline-core/logs/c1_fseen_manifest.json
+
+===== [03:07:17] 3. 처음 보는 질문(nq_test_real) 3회
+layouts=('doc', 'rand', 'log') policies=('none', 'BC1', 'all')
+run=runs/c1_file_cc.yaml tag=funseen source={'doc': '/workspace/jihyeon/c1_w13/store/doc.bin', 'rand': '/workspace/jihyeon/c1_w13/store/rand.bin', 'log': '/workspace/jihyeon/c1_w14/log/log.bin'} device=loop1 window=2026-11-29 11:35~2026-11-29 14:00 reps=3
+[12:07:17] rep1 doc/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 16295, "n_measured": 12937, "n_error": 0, "qps": 646.85, "strict_qps": 646.45}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:08:17] rep1 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11897, "n_measured": 8863, "n_error": 0, "qps": 443.15, "strict_qps": 442.75}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:09:17] rep1 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10769, "n_measured": 8558, "n_error": 0, "qps": 427.9, "strict_qps": 427.5}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:10:17] rep1 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 15727, "n_measured": 13456, "n_error": 0, "qps": 672.8, "strict_qps": 672.4}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:11:18] rep1 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 7788, "n_measured": 6402, "n_error": 0, "qps": 320.1, "strict_qps": 319.7}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:12:17] rep1 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 7692, "n_measured": 6414, "n_error": 0, "qps": 320.7, "strict_qps": 320.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:13:17] rep1 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14474, "n_measured": 11370, "n_error": 0, "qps": 568.5, "strict_qps": 568.1}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:14:17] rep1 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14410, "n_measured": 11406, "n_error": 0, "qps": 570.3, "strict_qps": 569.9}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:15:17] rep1 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10830, "n_measured": 8215, "n_error": 0, "qps": 410.75, "strict_qps": 410.35}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:16:16] rep2 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9428, "n_measured": 7320, "n_error": 0, "qps": 366.0, "strict_qps": 365.6}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:17:17] rep2 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14425, "n_measured": 12512, "n_error": 0, "qps": 625.6, "strict_qps": 625.2}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:18:16] rep2 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14656, "n_measured": 11360, "n_error": 0, "qps": 568.0, "strict_qps": 567.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:19:17] rep2 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10818, "n_measured": 8657, "n_error": 0, "qps": 432.85, "strict_qps": 432.45}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:20:16] rep2 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14411, "n_measured": 11314, "n_error": 0, "qps": 565.7, "strict_qps": 565.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:21:16] rep2 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 16217, "n_measured": 13921, "n_error": 0, "qps": 696.05, "strict_qps": 695.65}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:22:16] rep2 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14304, "n_measured": 11431, "n_error": 0, "qps": 571.55, "strict_qps": 571.35}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:23:16] rep2 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12237, "n_measured": 10262, "n_error": 0, "qps": 513.1, "strict_qps": 512.7}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:24:17] rep2 doc/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10821, "n_measured": 8694, "n_error": 0, "qps": 434.7, "strict_qps": 434.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:25:17] rep3 rand/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10759, "n_measured": 8175, "n_error": 0, "qps": 408.75, "strict_qps": 408.35}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:26:17] rep3 doc/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 15835, "n_measured": 12693, "n_error": 0, "qps": 634.65, "strict_qps": 634.2}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:27:18] rep3 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 16222, "n_measured": 13777, "n_error": 0, "qps": 688.85, "strict_qps": 688.45}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:28:18] rep3 doc/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 13625, "n_measured": 10814, "n_error": 0, "qps": 540.7, "strict_qps": 540.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:29:18] rep3 rand/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11139, "n_measured": 9618, "n_error": 0, "qps": 480.9, "strict_qps": 480.45}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:30:18] rep3 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12221, "n_measured": 8745, "n_error": 0, "qps": 437.25, "strict_qps": 436.85}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:31:17] rep3 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10610, "n_measured": 8554, "n_error": 0, "qps": 427.7, "strict_qps": 427.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:32:17] rep3 log/none
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 10590, "n_measured": 8415, "n_error": 0, "qps": 420.75, "strict_qps": 420.35}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:33:17] rep3 log/all
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 8307, "n_measured": 6774, "n_error": 0, "qps": 338.7, "strict_qps": 338.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[done] manifest=/workspace/jihyeon/vector-db/pipeline-core/logs/c1_funseen_manifest.json
+
+===== [03:34:17] 4. BC1 4·5회차
+layouts=('doc', 'rand', 'log') policies=('BC1',)
+run=runs/c1_file_cc.yaml tag=fseen source={'doc': '/workspace/jihyeon/c1_w13/store/doc.bin', 'rand': '/workspace/jihyeon/c1_w13/store/rand.bin', 'log': '/workspace/jihyeon/c1_w14/log/log.bin'} device=loop1 window=2026-11-29 11:35~2026-11-29 14:00 reps=5
+[12:34:17] rep4 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 13369, "n_measured": 10721, "n_error": 0, "qps": 536.05, "strict_qps": 535.65}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:35:18] rep4 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9744, "n_measured": 8170, "n_error": 0, "qps": 408.5, "strict_qps": 408.1}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:36:17] rep4 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9414, "n_measured": 7475, "n_error": 0, "qps": 373.75, "strict_qps": 373.35}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:37:17] rep5 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14655, "n_measured": 12342, "n_error": 0, "qps": 617.1, "strict_qps": 616.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:38:17] rep5 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 9842, "n_measured": 7544, "n_error": 0, "qps": 377.2, "strict_qps": 376.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:39:17] rep5 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 12519, "n_measured": 10348, "n_error": 0, "qps": 517.4, "strict_qps": 517.0}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[done] manifest=/workspace/jihyeon/vector-db/pipeline-core/logs/c1_fseen_manifest.json
+layouts=('doc', 'rand', 'log') policies=('BC1',)
+run=runs/c1_file_cc.yaml tag=funseen source={'doc': '/workspace/jihyeon/c1_w13/store/doc.bin', 'rand': '/workspace/jihyeon/c1_w13/store/rand.bin', 'log': '/workspace/jihyeon/c1_w14/log/log.bin'} device=loop1 window=2026-11-29 11:35~2026-11-29 14:00 reps=5
+[12:40:17] rep4 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 20803, "n_measured": 16544, "n_error": 0, "qps": 827.2, "strict_qps": 826.8}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:41:17] rep4 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 11180, "n_measured": 8796, "n_error": 0, "qps": 439.8, "strict_qps": 439.4}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:42:17] rep4 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 8978, "n_measured": 7199, "n_error": 0, "qps": 359.95, "strict_qps": 359.55}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:43:18] rep5 log/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 17984, "n_measured": 13296, "n_error": 0, "qps": 664.8, "strict_qps": 664.4}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:44:19] rep5 rand/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 8650, "n_measured": 7126, "n_error": 0, "qps": 356.3, "strict_qps": 355.9}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[12:45:19] rep5 doc/BC1
+      preflight ok: server loaded=0.0, data req=0, before={'junlim/nq_seq': 'NotLoad'}
+      release: junlim/nq_seq → released (원래 NotLoad, 이번 실행이 load, release 직전 다른 요청 없음)
+    {"n_results": 14578, "n_measured": 11754, "n_error": 0, "qps": 587.7, "strict_qps": 587.3}
+      checks: {'key': 0, 'stage_keys': 0, 'hits_rank': 0, 'ids': 0, 'fetch_stats': 0, 'c3_timing': 0, 'policy_none': 0, 'errors': 0}
+[done] manifest=/workspace/jihyeon/vector-db/pipeline-core/logs/c1_funseen_manifest.json
+
+===== [03:46:20] 5. 집계
+# C1 배치 비교 [fseen] (통합 파이프라인, 본문 O_DIRECT)
+
+실행 33개. 값은 회차 평균, 괄호는 회차 범위(최대-최소). 시간 단위 ms.
+
+| 배치 | C2 | 회차 | QPS | total p50 / p95 / p99 | fetch p50 / p95 | search p50 | fetch 비중 | chunk/질의 | 블록/질의 | 읽은 KB/질의 | pread/질의 | diskstats 비율 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| doc | none | 3 | 488.2 (±249.4) | 32.7 / 44.0 / 82.1 | 8.18 / 14.83 | 7.46 | 25.1% | 10.0 | 8.6 | 34.4 | 6.68 | 1.000 |
+| doc | BC1 | 5 | 482.4 (±146.8) | 31.9 / 45.6 / 88.9 | 7.87 / 14.79 | 7.21 | 25.0% | 18.8 | 9.1 | 36.4 | 6.59 | 1.000 |
+| doc | all | 3 | 605.0 (±137.2) | 25.4 / 37.2 / 50.9 | 6.47 / 12.11 | 5.65 | 25.7% | 25.6 | 9.7 | 38.9 | 6.59 | 1.000 |
+| log | none | 3 | 623.5 (±288.8) | 25.2 / 37.4 / 78.0 | 4.86 / 10.85 | 6.74 | 20.7% | 10.0 | 4.6 | 18.2 | 2.85 | 1.000 |
+| log | BC1 | 5 | 509.6 (±243.4) | 30.9 / 44.0 / 75.1 | 8.26 / 15.66 | 6.43 | 27.1% | 18.7 | 12.1 | 48.6 | 8.81 | 1.000 |
+| log | all | 3 | 490.9 (±167.7) | 32.4 / 45.8 / 64.2 | 9.70 / 18.20 | 5.67 | 30.6% | 25.6 | 18.6 | 74.6 | 14.20 | 1.000 |
+| rand | none | 3 | 509.9 (±77.0) | 30.0 / 44.8 / 73.1 | 8.27 / 15.14 | 6.06 | 28.1% | 10.0 | 10.9 | 43.7 | 10.00 | 1.000 |
+| rand | BC1 | 5 | 438.2 (±110.8) | 35.4 / 52.0 / 66.6 | 11.33 / 20.89 | 5.62 | 32.5% | 18.7 | 20.5 | 81.9 | 18.74 | 1.000 |
+| rand | all | 3 | 303.0 (±166.8) | 54.6 / 73.1 / 104.0 | 18.87 / 31.73 | 7.13 | 35.5% | 25.6 | 28.0 | 111.8 | 25.56 | 1.000 |
+
+## doc ÷ rand (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 0.79 | 0.67 | 0.99 | 0.98 | 0.96 |
+| BC1 | 0.44 | 0.35 | 0.70 | 0.88 | 1.10 |
+| all | 0.35 | 0.26 | 0.34 | 0.51 | 2.00 |
+
+회차별 doc ÷ rand (같은 회차끼리). 괄호 = doc가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 0.89 / 1.19 / 0.78 (1/3) | 0.99 / 0.77 / 1.19 (2/3) | 1.01 / 0.78 / 1.14 (1/3) |
+| BC1 | 1.09 / 1.02 / 0.80 / 1.31 / 1.37 (4/5) | 0.70 / 0.76 / 1.02 / 0.58 / 0.50 (4/5) | 1.01 / 0.94 / 1.14 / 0.72 / 0.69 (3/5) |
+| all | 2.21 / 1.46 / 2.64 (3/3) | 0.33 / 0.50 / 0.26 (3/3) | 0.50 / 0.68 / 0.40 (3/3) |
+
+## doc ÷ log (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 1.89 | 2.34 | 1.68 | 1.18 | 0.78 |
+| BC1 | 0.75 | 0.75 | 0.95 | 1.04 | 0.95 |
+| all | 0.52 | 0.46 | 0.67 | 0.81 | 1.23 |
+
+회차별 doc ÷ log (같은 회차끼리). 괄호 = doc가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 0.88 / 0.85 / 0.63 (0/3) | 1.43 / 1.54 / 2.16 (0/3) | 1.08 / 1.13 / 1.33 (0/3) |
+| BC1 | 0.97 / 0.76 / 0.91 / 1.43 / 0.84 (1/5) | 0.95 / 1.32 / 1.07 / 0.64 / 0.95 (3/5) | 1.10 / 1.12 / 1.09 / 0.75 / 1.26 (1/5) |
+| all | 1.05 / 1.06 / 1.70 (3/3) | 0.81 / 0.78 / 0.48 (3/3) | 1.02 / 0.99 / 0.56 (2/3) |
+
+## log ÷ rand (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 0.42 | 0.29 | 0.59 | 0.83 | 1.22 |
+| BC1 | 0.59 | 0.47 | 0.73 | 0.85 | 1.16 |
+| all | 0.67 | 0.56 | 0.51 | 0.63 | 1.62 |
+
+회차별 log ÷ rand (같은 회차끼리). 괄호 = log가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 1.01 / 1.39 / 1.24 (3/3) | 0.70 / 0.50 / 0.55 (3/3) | 0.94 / 0.69 / 0.85 (3/3) |
+| BC1 | 1.12 / 1.35 / 0.88 / 0.91 / 1.64 (3/5) | 0.73 / 0.57 / 0.96 / 0.90 / 0.52 (5/5) | 0.92 / 0.83 / 1.05 / 0.95 / 0.55 (4/5) |
+| all | 2.10 / 1.38 / 1.55 (3/3) | 0.41 / 0.64 / 0.55 (3/3) | 0.49 / 0.69 / 0.73 (3/3) |
+
+읽는 법
+- 읽은 양 비율 ≤ 0.70이면 목표(물리 I/O 30% 이상 감소) 달성.
+- 회차별 표에서 (n/n)이면 모든 회차에서 같은 방향(팀 판정 규칙: 3회 모두 같은 부호).
+- Milvus 저장소 읽기는 서버 전체 값이라 다른 사람이 같은 시간에 쓰면 섞인다(측정 전 사용 중 검사로 막음).
+- QPS·p95가 같이 움직이지 않으면 fetch 비중을 본다. 비중이 작으면 검색이 병목이라 I/O 감소가 처리량으로 안 이어진다.
+- diskstats 비율이 1.0에서 크게 벗어나면 다른 사용자 읽기가 섞였거나 O_DIRECT가 안 된 것이다. 그 실행은 다시 잰다.
+- 회차가 2 이상이면 차이가 회차 범위보다 클 때만 차이로 본다(RESULTS_integ와 같은 규칙).
+
+→ /workspace/jihyeon/vector-db/pipeline-core/logs/c1_fseen_summary.csv
+→ /workspace/jihyeon/vector-db/pipeline-core/logs/c1_fseen_summary.md
+# C1 배치 비교 [funseen] (통합 파이프라인, 본문 O_DIRECT)
+
+실행 33개. 값은 회차 평균, 괄호는 회차 범위(최대-최소). 시간 단위 ms.
+
+| 배치 | C2 | 회차 | QPS | total p50 / p95 / p99 | fetch p50 / p95 | search p50 | fetch 비중 | chunk/질의 | 블록/질의 | 읽은 KB/질의 | pread/질의 | diskstats 비율 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| doc | none | 3 | 572.1 (±212.2) | 27.5 / 38.1 / 66.8 | 6.68 / 12.93 | 6.43 | 24.6% | 10.0 | 8.0 | 32.1 | 5.99 | 1.000 |
+| doc | BC1 | 5 | 559.8 (±399.5) | 29.0 / 40.6 / 75.3 | 6.99 / 13.36 | 6.66 | 24.7% | 18.7 | 8.5 | 33.9 | 5.90 | 1.001 |
+| doc | all | 3 | 513.4 (±143.6) | 29.9 / 43.5 / 77.5 | 7.39 / 14.07 | 6.84 | 24.9% | 24.7 | 9.1 | 36.2 | 5.89 | 1.000 |
+| log | none | 3 | 519.1 (±147.8) | 29.3 / 43.5 / 82.1 | 6.71 / 13.85 | 7.15 | 23.3% | 10.0 | 6.5 | 26.0 | 4.71 | 1.000 |
+| log | BC1 | 5 | 531.6 (±304.8) | 30.2 / 44.9 / 68.3 | 8.14 / 16.22 | 6.14 | 27.6% | 18.7 | 13.3 | 53.4 | 10.12 | 1.000 |
+| log | all | 3 | 371.8 (±72.1) | 41.5 / 60.5 / 92.7 | 12.49 / 24.69 | 7.12 | 31.0% | 24.7 | 18.9 | 75.8 | 14.75 | 1.000 |
+| rand | none | 3 | 592.5 (±287.3) | 27.6 / 39.2 / 57.2 | 7.34 / 13.95 | 5.66 | 27.2% | 10.0 | 11.0 | 43.9 | 10.00 | 1.000 |
+| rand | BC1 | 5 | 474.2 (±368.8) | 34.8 / 51.5 / 82.7 | 10.69 / 20.59 | 5.85 | 31.5% | 18.7 | 20.5 | 82.1 | 18.70 | 1.000 |
+| rand | all | 3 | 411.5 (±160.2) | 38.4 / 55.2 / 80.5 | 12.71 / 22.88 | 5.65 | 33.8% | 24.7 | 27.2 | 108.6 | 24.73 | 1.000 |
+
+## doc ÷ rand (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 0.73 | 0.60 | 0.91 | 0.97 | 0.97 |
+| BC1 | 0.41 | 0.32 | 0.65 | 0.79 | 1.18 |
+| all | 0.33 | 0.24 | 0.58 | 0.79 | 1.25 |
+
+회차별 doc ÷ rand (같은 회차끼리). 괄호 = doc가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 0.96 / 0.62 / 1.55 (1/3) | 0.95 / 1.55 / 0.57 (2/3) | 1.05 / 1.52 / 0.61 (1/3) |
+| BC1 | 1.38 / 0.91 / 0.62 / 1.88 / 1.65 (3/5) | 0.59 / 0.83 / 1.36 / 0.40 / 0.49 (4/5) | 0.73 / 1.16 / 1.31 / 0.51 / 0.56 (3/5) |
+| all | 1.33 / 1.32 / 1.12 (3/3) | 0.52 / 0.53 / 0.74 (3/3) | 0.73 / 0.81 / 0.84 (3/3) |
+
+## doc ÷ log (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 1.24 | 1.27 | 1.00 | 0.88 | 1.10 |
+| BC1 | 0.64 | 0.58 | 0.86 | 0.90 | 1.05 |
+| all | 0.48 | 0.40 | 0.59 | 0.72 | 1.38 |
+
+회차별 doc ÷ log (같은 회차끼리). 괄호 = doc가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 1.14 / 0.77 / 1.51 (2/3) | 0.94 / 1.41 / 0.74 (2/3) | 0.85 / 1.15 / 0.67 (2/3) |
+| BC1 | 0.78 / 0.82 / 0.98 / 2.30 / 0.88 (1/5) | 1.14 / 1.18 / 0.89 / 0.37 / 1.11 (2/5) | 1.35 / 1.04 / 0.88 / 0.46 / 1.04 (2/5) |
+| all | 1.04 / 1.56 / 1.60 (3/3) | 0.75 / 0.51 / 0.53 (3/3) | 0.89 / 0.65 / 0.64 (3/3) |
+
+## log ÷ rand (같은 C2 정책, 회차 평균)
+
+| C2 | 읽은 양 비율 | pread 비율 | fetch p50 비율 | total p95 비율 | QPS 비율 |
+|---|---|---|---|---|---|
+| none | 0.59 | 0.47 | 0.91 | 1.11 | 0.88 |
+| BC1 | 0.65 | 0.54 | 0.76 | 0.87 | 1.12 |
+| all | 0.70 | 0.60 | 0.98 | 1.10 | 0.90 |
+
+회차별 log ÷ rand (같은 회차끼리). 괄호 = log가 유리한 회차 수 / 전체
+
+| C2 | QPS | fetch p50 | total p95 |
+|---|---|---|---|
+| none | 0.84 / 0.82 / 1.03 (1/3) | 1.01 / 1.10 / 0.77 (1/3) | 1.23 / 1.32 / 0.91 (1/3) |
+| BC1 | 1.78 / 1.11 / 0.63 / 0.82 / 1.87 (3/5) | 0.52 / 0.70 / 1.53 / 1.08 / 0.44 (3/5) | 0.54 / 1.11 / 1.49 / 1.12 / 0.54 (2/5) |
+| all | 1.28 / 0.85 / 0.70 (1/3) | 0.69 / 1.04 / 1.40 (1/3) | 0.83 / 1.24 / 1.32 (1/3) |
+
+읽는 법
+- 읽은 양 비율 ≤ 0.70이면 목표(물리 I/O 30% 이상 감소) 달성.
+- 회차별 표에서 (n/n)이면 모든 회차에서 같은 방향(팀 판정 규칙: 3회 모두 같은 부호).
+- Milvus 저장소 읽기는 서버 전체 값이라 다른 사람이 같은 시간에 쓰면 섞인다(측정 전 사용 중 검사로 막음).
+- QPS·p95가 같이 움직이지 않으면 fetch 비중을 본다. 비중이 작으면 검색이 병목이라 I/O 감소가 처리량으로 안 이어진다.
+- diskstats 비율이 1.0에서 크게 벗어나면 다른 사용자 읽기가 섞였거나 O_DIRECT가 안 된 것이다. 그 실행은 다시 잰다.
+- 회차가 2 이상이면 차이가 회차 범위보다 클 때만 차이로 본다(RESULTS_integ와 같은 규칙).
+
+→ /workspace/jihyeon/vector-db/pipeline-core/logs/c1_funseen_summary.csv
+→ /workspace/jihyeon/vector-db/pipeline-core/logs/c1_funseen_summary.md
+
+===== [03:46:35] 끝

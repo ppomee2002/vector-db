@@ -1,0 +1,79 @@
+diff --git a/pipeline-core/config.yaml b/pipeline-core/config.yaml
+index 1aa524f..930beab 100644
+--- a/pipeline-core/config.yaml
++++ b/pipeline-core/config.yaml
+@@ -33,6 +33,7 @@ dataset:
+     seq:  {data: /workspace/jaeeun/sel_fetch/data/chunk_store_seq.bin, offset: /workspace/jaeeun/sel_fetch/data/chunk_store_off.npy}   # jaeeun
+     doc:  {data: /workspace/jihyeon/c1_w13/store/doc.bin, offset: /workspace/jihyeon/c1_w13/store/doc_off.npy}     # jihyeon
+     rand: {data: /workspace/jihyeon/c1_w13/store/rand.bin, offset: /workspace/jihyeon/c1_w13/store/rand_off.npy}   # jihyeon
++    log:  {data: /workspace/jihyeon/c1_w14/log/log.bin, offset: /workspace/jihyeon/c1_w14/log/log_off.npy}         # jihyeon, ConStore 방식(experiments/c1_build_log_layout.py)
+     length: /workspace/jihyeon/c1_w13/store/len.npy                                                                 # jihyeon
+     block: 4096
+ 
+@@ -54,6 +55,7 @@ milvus:
+     database: jihyeon
+     doc:  {collection: w13c1_doc,  layout: doc,  pk_map: identity}
+     rand: {collection: w13c1_rand, layout: rand, pk_map: /workspace/jihyeon/c1_w13/milvus_meta/pk_rand.npy}   # chunk_id → pk
++    log:  {collection: w14c1_log,  layout: log,  pk_map: /workspace/jihyeon/c1_w14/log/pk_log.npy}            # ConStore 방식. 파일 경로용, Milvus 컬렉션은 아직 없음
+   # load/release 시간대: D12 확정(junlim 동의, 2026-11-23). 실행마다 run.reserved_window(KST)에 적고 그 밖에서는 측정 실행 거부.
+   # 남의 컬렉션의 mmap·인덱스 설정은 바꾸지 않음. 팀 공통 잠금은 미결(지금은 내 폴더 잠금 파일만).
+   load_schedule: "D12 확정 (junlim 동의, 2026-11-23). 실행별 시간대는 run.reserved_window"
+diff --git a/pipeline-core/interfaces.py b/pipeline-core/interfaces.py
+index 1fa72fc..2b7329f 100644
+--- a/pipeline-core/interfaces.py
++++ b/pipeline-core/interfaces.py
+@@ -27,7 +27,7 @@ NeighborPolicy = Literal["none", "BC1", "all"]
+ FetchMode = Literal["individual", "batch", "range"]  # range는 1차 제외(D7). 설정에 넣으면 오류로 처리
+ BatchImpl = Literal["query_pk_in", "get"]            # 기본 query(filter="pk in [...]") (D6). get(ids)는 C1 비교 항목
+ SchedulerMode = Literal["m3", "m7"]
+-Layout = Literal["seq", "doc", "rand"]               # seq = nq_seq(문서 순), doc/rand = jihyeon w13c1_doc/rand
++Layout = Literal["seq", "doc", "rand", "log"]        # seq = nq_seq(문서 순), doc/rand = jihyeon w13c1_doc/rand, log = ConStore 방식(14주차)
+ QuerySet = Literal["nq_test_real", "nq_test_ans", "c2x_test"]
+ QueryKey = tuple[str, int]                           # (query_set, q_idx)
+ 
+diff --git a/pipeline-core/modules/c1_jihyeon.py b/pipeline-core/modules/c1_jihyeon.py
+index 37726ed..b8ec6d6 100644
+--- a/pipeline-core/modules/c1_jihyeon.py
++++ b/pipeline-core/modules/c1_jihyeon.py
+@@ -47,8 +47,8 @@ class C1LayoutJihyeon:
+         c1 = cfg["c1"]
+         self.layout = c1.get("layout", "seq")
+         self.backend = c1.get("backend", "milvus")
+-        if self.layout not in ("seq", "doc", "rand"):
+-            raise ValueError(f"c1.layout은 seq/doc/rand: {self.layout!r}")
++        if self.layout not in ("seq", "doc", "rand", "log"):
++            raise ValueError(f"c1.layout은 seq/doc/rand/log: {self.layout!r}")
+         if self.backend not in ("milvus", "file"):
+             raise ValueError(f"c1.backend는 milvus/file: {self.backend!r}")
+         if self.layout not in meta.pk_of_chunk or self.layout not in meta.chunk_of_pk:
+diff --git a/pipeline-core/modules/chunk_meta.py b/pipeline-core/modules/chunk_meta.py
+index b64beba..a719b74 100644
+--- a/pipeline-core/modules/chunk_meta.py
++++ b/pipeline-core/modules/chunk_meta.py
+@@ -249,15 +249,18 @@ class FileChunkMetaLoader:
+             pk_of["doc"] = np.arange(n, dtype=np.int64)
+             chunk_of["doc"] = pk_of["doc"]
+             offset["doc"] = np.load(ds["file_store"]["doc"]["offset"]).astype(np.int64, copy=False)[:n]
+-        if "rand" in layouts:
+-            perm = np.load(self.cfg["milvus"]["c1_compare"]["rand"]["pk_map"]).astype(np.int64, copy=False)
+-            self._len("pk_rand", perm, n)
++        # rand(무작위), log(ConStore 방식 로그 기반, 14주차 지현): chunk_id → pk 순열 파일 + 파일 저장소 offset
++        for lay in ("rand", "log"):
++            if lay not in layouts:
++                continue
++            perm = np.load(self.cfg["milvus"]["c1_compare"][lay]["pk_map"]).astype(np.int64, copy=False)
++            self._len(f"pk_{lay}", perm, n)
+             if not np.array_equal(np.sort(perm), np.arange(n)):
+-                raise ChunkMetaError("pk_rand가 순열이 아님")
+-            pk_of["rand"] = perm
+-            chunk_of["rand"] = _inverse(perm)
+-            offset["rand"] = np.load(ds["file_store"]["rand"]["offset"]).astype(np.int64, copy=False)[:n]
+-        if ("doc" in layouts or "rand" in layouts) and length is None:
++                raise ChunkMetaError(f"pk_{lay}가 순열이 아님")
++            pk_of[lay] = perm
++            chunk_of[lay] = _inverse(perm)
++            offset[lay] = np.load(ds["file_store"][lay]["offset"]).astype(np.int64, copy=False)[:n]
++        if any(l in layouts for l in ("doc", "rand", "log")) and length is None:
+             length = np.load(ds["file_store"]["length"]).astype(np.int64, copy=False)
+             self._len("file_store.length", length, n)
+ 

@@ -1,0 +1,88 @@
+{
+ "n_results": 15835,
+ "n_warmup": 3142,
+ "n_measured": 12693,
+ "n_error": 0,
+ "error_rate": 0.0,
+ "qps": 634.65,
+ "qps_basis": "duration_s",
+ "strict_qps": 634.2,
+ "n_strict": 12684,
+ "n_tail_after_window": 9,
+ "strict_qps_basis": "측정 구간 [warmup_s, warmup_s+duration_s] 안에서 끝난 결과 수 / duration_s",
+ "stage_ms": {
+  "search": {
+   "p50": 5.54688461124897,
+   "p95": 7.62641280889511,
+   "p99": 13.928130455315113
+  },
+  "c2_select": {
+   "p50": 0.009476207196712494,
+   "p95": 0.017635710537433624,
+   "p99": 0.024829506874084473
+  },
+  "fetch": {
+   "p50": 6.053141318261623,
+   "p95": 11.187213659286499,
+   "p99": 15.9489381685853
+  },
+  "queue_wait": {
+   "p50": 12.23971787840128,
+   "p95": 16.745770163834095,
+   "p99": 23.41525517404079
+  },
+  "total": {
+   "p50": 24.210741743445396,
+   "p95": 32.761580869555466,
+   "p99": 47.06722874194383
+  },
+  "service": {
+   "p50": 11.766204610466957,
+   "p95": 17.787383310496804,
+   "p99": 25.837268047034737
+  }
+ },
+ "fetched_chunks_mean": 10.0,
+ "fetch_n_requests_mean": 5.990467186638305,
+ "fetched_bytes_mean": 3945.6064760103995,
+ "cache_condition": {
+  "applied": "warm",
+  "valid": null,
+  "verdict": "warm: 저장소 읽기 유효성 판정 대상 아님(기록만)",
+  "storage_read_delta_bytes": 0.0
+ },
+ "checks": {
+  "key": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "stage_keys": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "hits_rank": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "ids": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "fetch_stats": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "c3_timing": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "policy_none": {
+   "n_violation": 0,
+   "examples": []
+  },
+  "errors": {
+   "n_violation": 0,
+   "examples": []
+  }
+ }
+}

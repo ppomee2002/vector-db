@@ -1,0 +1,29 @@
+[    0.0s] chunk 1,000,000, 로그 질문 132,803/132,803, 그룹 64, top-10
+[    0.0s] c2x_test 2,000개 중 로그 안: 2,000
+/workspace/jihyeon/vector-db/pipeline-core/experiments/c1_build_log_layout.py:61: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  Ct = torch.from_numpy(np.ascontiguousarray(C)).to(dev)
+[    2.3s] top-10 512/132,803 (gpu)
+[   14.2s] top-10 26,112/132,803 (gpu)
+[   26.2s] top-10 51,712/132,803 (gpu)
+[   38.2s] top-10 77,312/132,803 (gpu)
+[   50.2s] top-10 102,912/132,803 (gpu)
+[   62.2s] top-10 128,512/132,803 (gpu)
+[   64.2s] top-10 완료 (132803, 10)
+[   64.9s] 그래프: 로그에 나온 chunk 402,855개(40.3%), 간선 3,628,977, 그룹 6,295
+/workspace/jihyeon/vector-db/pipeline-core/experiments/c1_build_log_layout.py:155: DeprecationWarning: Passing xadj/adjncy is deprecated and will be removed in 2027. Pass a CSRAdjacency object instead.
+  _, parts = pymetis.part_graph(nparts, xadj=A.indptr.tolist(), adjncy=A.indices.tolist(),
+[   77.0s] 분할·정렬 완료 (pymetis ?)
+[   79.5s] k-means 1/10 (gpu), 빈 군집 0
+[   81.6s] k-means 2/10 (gpu), 빈 군집 0
+[   83.7s] k-means 3/10 (gpu), 빈 군집 0
+[   85.8s] k-means 4/10 (gpu), 빈 군집 0
+[   87.9s] k-means 5/10 (gpu), 빈 군집 0
+[   90.0s] k-means 6/10 (gpu), 빈 군집 0
+[   92.1s] k-means 7/10 (gpu), 빈 군집 0
+[   94.2s] k-means 8/10 (gpu), 빈 군집 0
+[   96.3s] k-means 9/10 (gpu), 빈 군집 0
+[   98.4s] k-means 10/10 (gpu), 빈 군집 0
+[  100.6s] 로그 밖 chunk 597,145개 → k-means 9,331군집
+[  102.8s] log.bin 379.0 MB 씀
+[  102.9s] 검증: 본문 불일치 0/2000, 같은 문서 다음 조각이 같은 블록 15.7%
+[  102.9s] 완료 → /workspace/jihyeon/c1_w14/log

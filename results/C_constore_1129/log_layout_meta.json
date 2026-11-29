@@ -1,0 +1,39 @@
+{
+ "built_at_kst": "2026-11-29T11:37:29+09:00",
+ "method": "ConStore 방식 P64 (W12 layout3.py와 같은 절차): 로그 top-k 공동 검색 그래프 → METIS → 그룹 안 chain 정렬, 로그 밖 chunk는 임베딩 k-means 후 (군집, chunk_id) 순",
+ "inputs": {
+  "chunk_vecs": "/workspace/junlim/data_nq/chunk_vecs.npy",
+  "q_log": "/workspace/jaeeun/sel_fetch/data/q_train_minilm.npy",
+  "doc_bin": "/workspace/jihyeon/c1_w13/store/doc.bin",
+  "doc_off": "/workspace/jihyeon/c1_w13/store/doc_off.npy",
+  "len": "/workspace/jihyeon/c1_w13/store/len.npy",
+  "c2x_test": "/workspace/jaeeun/sel_fetch_c2x/results/test_queries.jsonl"
+ },
+ "params": {
+  "group": 64,
+  "topk": 10,
+  "n_log": 132803,
+  "kmeans_iters": 10,
+  "seed": 0,
+  "search": "chunk_vecs 전수 내적 top-k (GPU). nq_seq HNSW(ef64) 결과와 다를 수 있음"
+ },
+ "stats": {
+  "n_chunks": 1000000,
+  "hot_chunks": 402855,
+  "hot_ratio": 0.4029,
+  "edges": 3628977,
+  "metis_parts": 6295,
+  "partition_impl": "pymetis ?",
+  "cold_chunks": 597145,
+  "cold_kmeans_k": 9331,
+  "c2x_test_in_log": 2000,
+  "c2x_test_total": 2000,
+  "log_bin_bytes": 397406208,
+  "neighbor_same_block_ratio": 0.157
+ },
+ "verify": {
+  "text_sample": 2000,
+  "text_mismatch": 0
+ },
+ "elapsed_s": 102.9
+}
