@@ -54,6 +54,8 @@ class QueryLoader:
             d = self._load_nq(name, qs)
         elif name == "c2x_test":
             d = self._load_c2x(qs)
+        elif name == "w14_indep":       # 14주차 C2 실험 1 (PLAN_w14_e1.md). 기존 분기는 그대로
+            d = self._load_w14(qs)
         else:
             raise KeyError(f"알 수 없는 query_set: {name}")
         self._cache[name] = d
@@ -112,6 +114,21 @@ class QueryLoader:
         vecs = np.load(qs["vectors"], mmap_mode="r")
         return QuerySetData("c2x_test", q_idx, vecs, rows, answers, texts,
                             {"vectors_shape": list(vecs.shape)})
+
+    def _load_w14(self, qs: dict) -> QuerySetData:
+        """w14_indep: experiments/w14_e1_quality_cost.py --stage build가 만든 jsonl. 벡터 = q_train_minilm[train_row]."""
+        rows, answers, texts, q_idx, split = {}, {}, {}, [], {}
+        with open(qs["queries"], encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                q = int(r["q_idx"])
+                q_idx.append(q)
+                rows[q], answers[q], texts[q], split[q] = int(r["train_row"]), r.get("ans"), r["text"], r["split"]
+        if len(q_idx) != qs["count"]:
+            raise RuntimeError(f"w14_indep 개수 {len(q_idx)} != {qs['count']}")
+        vecs = np.load(qs["vectors"], mmap_mode="r")
+        return QuerySetData("w14_indep", q_idx, vecs, rows, answers, texts,
+                            {"vectors_shape": list(vecs.shape), "split": split})
 
     def ordered_keys(self, name: str, seed: int, n: int | None = None) -> list[QueryKey]:
         d = self.load(name)
